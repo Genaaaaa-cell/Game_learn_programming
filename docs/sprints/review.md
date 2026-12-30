@@ -10,6 +10,8 @@
 - `git ls-files --eol` cho thấy index LF, bản làm việc Windows CRLF. Dùng [Prettier endOfLine: auto](../../.prettierrc.json) để kiểm tra cả hai kiểu checkout, không đổi cấu hình Git hay viết lại hàng loạt tệp. Không trộn hai kiểu trong cùng tệp.
 - Ma trận Chrome/Edge của S0-14 vẫn **chưa xác minh**; giữ quyết định chưa đóng Sprint 0. Theo phạm vi Sprint 1 do chủ dự án giao, tiếp tục phát triển engine độc lập, giữ 8 tổ hợp ở danh sách kiểm tra chuyển tiếp. Không lấy WebView hay jsdom làm kết quả Chrome/Edge.
 
+- [Nghiệm thu Sprint 1](sprint-1.md) có ma trận kiểm thử thành phần trên hai trình duyệt cho **bản mới**. Đây không phải bằng chứng chạy lại đầy đủ T1–T4 trên ZIP RC2 cũ. Không đổi trạng thái hồi tố.
+
 ## Vòng sửa lỗi RC2 · S0-14 → S0-15
 
 Bản đối chiếu ban đầu là ZIP 40 tệp. Bản sửa RC2 giữ nguyên lockfile và luật mô phỏng. Các kết quả 11/11 bên dưới thuộc lần chạy trước khi thêm kiểm thử hồi quy. Không chuyển kết quả WebView sang cột Chrome hoặc Edge.

@@ -1,4 +1,24 @@
-# Hợp đồng dữ liệu một lượt chạy · S0-06
+# Hợp đồng dữ liệu một lượt chạy · Sprint 1 → Sprint 2
+
+## Hiện tại: lệnh mẫu có kiểu
+
+`SampleControls` gửi `Command[]` từ [mẫu](../../src/features/game/samples.ts) hoặc ô số. [RobotPlayer](../../src/features/game/player.ts) cấp ID tăng trong phiên phòng, đánh số dòng từ 1 và gắn `source: "sample"`. Không lấy nội dung CodeMirror làm đầu vào. Chỉ khởi động lệnh mới khi không còn lượt đang phát. `Ctrl+Enter` đi theo đường xem trước riêng.
+
+```text
+CommandEvent → simulateCommand(map, robot, input) → { event: StepEvent, path: Cell[] }
+CommandEvent[] → simulateSequence(map, robot, inputs) → { robot, results, blocked }
+```
+
+- [Mô phỏng](../../src/engine/simulation/movement.ts) thuần TypeScript, không thay đổi đầu vào. `path` chỉ có ô đi qua; rẽ, `move(0)` hoặc bị chặn ngay đều trả mảng rỗng. `reason` chỉ có khi `blocked`: `wall` hoặc `boundary`. Đích không phải vật cản. Lùi giữ hướng; số ô báo cáo luôn không âm.
+- [Chuỗi](../../src/engine/simulation/sequence.ts) nối trạng thái cuối của lệnh trước vào đầu lệnh sau và giữ `blocked` dù đã rẽ thành công. Từ chối trộn ID hoặc số bước không phải số nguyên an toàn bằng `RangeError` trước khi phát. Không tạo mảng theo số bước yêu cầu.
+- Trình phát công bố từng ô sau 420 ms; rẽ hoặc lệnh không đi được cũng có một nhịp. Giảm chuyển động bỏ nội suy CSS, dùng nhịp 70 ms. Chỉ công bố kết quả khi hết đường của lệnh đó. Dòng sáng thuộc dải mẫu, không trỏ vào code người chơi. `completed` là phát hết, **không phải qua màn**.
+- Khi hủy, vô hiệu hóa ID trước khi xóa timer. Lưu các kết quả đã hoàn tất và `interrupted` (lệnh dở dang, vị trí xuất phát và ô cuối đã tới). Không đưa phần đường dự tính vào lịch sử. Đổi bản đồ giữ bộ đếm; rời trang hủy bộ phát. [Kiểm thử](../../tests/player.test.ts) gọi lại callback cũ ngay trong lượt mới và sau khi kết thúc.
+
+## Điểm nối Python trong Sprint 2
+
+Bộ chạy mới cần adapter xác thực thông điệp tại biên worker, không dùng ép kiểu thay kiểm tra khi chạy. Chỉ nhận `move` với số nguyên an toàn và `turn_right` không đối số, kiểm tra `runId`, nguồn, dòng và thứ tự. Giữ dòng do Python phát, không đánh số lại theo danh sách mẫu. Gọi `simulateCommand` cho từng lệnh có ID hợp lệ; nhận `StepEvent` và đường đi hoặc chuyển lỗi đầu vào thành `GameError` với ID, dòng, `kind` và thông báo. `blocked` không phải ngoại lệ. Tách một thứ tự sự kiện khỏi số dòng nếu cùng dòng phát nhiều lệnh. Không cần đổi thuật toán di chuyển. Thực thi Python, giới hạn, dừng và cách ly là việc của Sprint 2.
+
+## Thiết kế gốc S0-06 và luồng đích
 
 Sprint 0 chỉ hiển thị [dữ liệu mẫu](../../src/levels/crystal.ts) theo [kiểu dùng chung](../../src/types/game.ts). Không phân tích hay thực thi nội dung editor. Luồng dưới đây bổ sung cho [kiến trúc tổng thể](../../README.md), chưa phải engine.
 
@@ -43,4 +63,4 @@ public/              signal.svg, images/station.webp
 tests/               kiểm thử ứng dụng và editor
 ```
 
-`App` giữ lựa chọn hỗ trợ và giảm chuyển động; `Play` giữ code, trạng thái mẫu, cửa sổ phụ và lịch sử riêng của phòng. Rời phòng hoặc tải lại sẽ xóa lịch sử. Không phân tích code để chọn trạng thái. Đổi `title` hoặc `mission` trong [crystal.ts](../../src/levels/crystal.ts) để thay nội dung phòng. `engine/` và `workers/` chưa được tạo; luồng xử lý thật ở trên là hợp đồng tương lai.
+`App` giữ lựa chọn hỗ trợ và giảm chuyển động; `Play` giữ code, trạng thái mẫu, cửa sổ phụ và lịch sử riêng của phòng. Rời phòng hoặc tải lại sẽ xóa lịch sử. Không phân tích code để chọn trạng thái. Đổi `title` hoặc `mission` trong [crystal.ts](../../src/levels/crystal.ts) để thay nội dung phòng. Ở Sprint 0 chưa có engine. Sprint 1 thêm `engine/simulation/`, `features/game/`, `levels/corner.ts` và bản đồ nhận trạng thái động. `workers/` chưa triển khai.

@@ -67,9 +67,9 @@ test.each(["Gợi ý chủ động", "Để tôi tự khám phá"])(
 );
 test("preview distinct from scoring, reset retains history", () => {
   open("/play");
-  const states = screen.getByRole("combobox");
+  const states = screen.getByRole("combobox", { name: "Trạng thái mô phỏng" });
   const click = (name: string) => fireEvent.click(button(name));
-  fireEvent.click(screen.getByText("Chạy"));
+  fireEvent.click(screen.getByText("Xem trước code"));
   expect(screen.getByText(/#1 ·/).textContent).toContain("move(1)");
   fireEvent.change(states, { target: { value: "error" } });
   click("Gợi ý");
@@ -115,7 +115,7 @@ test("move(3) submitted once per click and shortcut, retained across overlays an
   input.focus();
   await u.keyboard("{Control>}a{/Control}");
   await u.paste("move(3)");
-  await u.click(screen.getByText("Chạy"));
+  await u.click(screen.getByText("Xem trước code"));
   expect(screen.getByText(/#1 ·/).textContent).toContain("move(3)");
   input.focus();
   await u.keyboard("{Control>}{Enter}{/Control}");
@@ -129,4 +129,52 @@ test("move(3) submitted once per click and shortcut, retained across overlays an
   expect(input.textContent).toBe("move(3)");
   await u.click(button("Xem lại hành trình"));
   expect(screen.getAllByText(/#\d/)).toHaveLength(2);
+});
+
+// Isolate the real CodeMirror document from the typed command stream.
+test("M16 · move(7) chỉ xem trước, lệnh mẫu đi 3 ô và không đổi editor", async () => {
+  const u = userEvent.setup();
+  open("/play");
+  const input = screen.getByRole("textbox", { name: /Python/ });
+  input.focus();
+  await u.keyboard("{Control>}a{/Control}");
+  await u.paste("move(7)");
+  await u.click(button("Cài đặt"));
+  await u.click(screen.getByRole("checkbox"));
+  await u.click(button("Xong"));
+  await u.click(button("Chạy chuỗi mẫu"));
+  expect(await screen.findByText(/Dòng 1 · Robot đã đi 3\/3/)).toBeTruthy();
+  input.focus();
+  await u.keyboard("{Control>}{Enter}{/Control}");
+  expect(screen.getByText(/#1 ·/).textContent).toContain("move(7)");
+  expect(
+    screen.getByRole("img", { name: "Robot tại (5,2), nhìn sang phải" }),
+  ).toBeTruthy();
+  expect(input.textContent).toBe("move(7)");
+  await u.click(button("Nhật ký mẫu"));
+  expect(screen.getByRole("log").textContent).toContain("3/3");
+  await u.click(button("Xem lại hành trình"));
+  expect(screen.getAllByRole("article")).toHaveLength(1);
+});
+
+test("M12 · nhập sai hoặc không an toàn không tạo lượt", () => {
+  open("/play");
+  const steps = screen.getByLabelText("Số bước");
+  for (const value of [
+    "1,5",
+    "1.5",
+    "NaN",
+    "Infinity",
+    "9007199254740992",
+    "",
+    "1e3",
+  ]) {
+    fireEvent.change(steps, { target: { value } });
+    expect(screen.getByRole("alert").textContent).toContain("số nguyên");
+    expect(button("Đi").hasAttribute("disabled")).toBe(true);
+  }
+  expect(
+    screen.getByRole("img", { name: "Robot tại (2,2), nhìn sang phải" }),
+  ).toBeTruthy();
+  expect(screen.queryByRole("log")).toBeNull();
 });

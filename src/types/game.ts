@@ -2,7 +2,7 @@
 export type Cell = { col: number; row: number };
 export type Direction = "right" | "left" | "up" | "down";
 export type Robot = Cell & { direction: Direction };
-export type Goal = Cell;
+export type Goal = Cell & { kind?: "crystal" | "station" };
 export type GameMap = { cols: number; rows: number; walls: readonly Cell[] };
 export type Level = GameMap & {
   title: string;

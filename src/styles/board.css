@@ -8,7 +8,6 @@
   mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
 }
 .board {
-  width: min(86cqw, 155cqh);
   display: grid;
   position: relative;
   gap: 3px;
@@ -78,12 +77,69 @@
   box-shadow: inset 0 0 0 3px #2d4157;
   background: repeating-linear-gradient(#354963 0 5px, #17293d 5px 8px);
 }
+.robot-piece,
+.heading,
+.heading > span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  pointer-events: none;
+}
+.robot-piece.walking {
+  animation: walk-cell linear both;
+}
+@keyframes walk-cell {
+  to {
+    transform: translate(var(--step-x), var(--step-y));
+  }
+}
+.heading > span::after {
+  content: "";
+  position: absolute;
+  right: 2%;
+  width: 17%;
+  height: 27%;
+  background: var(--main);
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 18% 50%);
+}
+.heading {
+  filter: drop-shadow(0 0 2px #102330) drop-shadow(0 0 5px #00efdc);
+}
+.turning {
+  animation: turn-indicator ease-in-out both;
+}
+@keyframes turn-indicator {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(90deg);
+  }
+}
+.target:has(.robot-piece) .gem {
+  width: 27%;
+  right: 4%;
+  top: 4%;
+}
 .rover,
 .gem {
   position: absolute;
-  width: 91%;
+  width: 77%;
   z-index: 1;
   filter: drop-shadow(0 5px 5px #02102288);
+}
+.rover {
+  margin-left: 12%;
+}
+.gem.station-goal {
+  height: auto;
+  color: #ffdc87;
+  filter: drop-shadow(0 0 8px #f7b040);
+}
+.target:has(.station-goal) {
+  background: radial-gradient(#cf993b77, #243247);
 }
 .gem {
   width: 61%;

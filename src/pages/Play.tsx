@@ -1,4 +1,11 @@
-﻿import { useState } from "react";
+﻿import { useState, useLayoutEffect, useSyncExternalStore } from "react";
+import { corner } from "../levels/corner";
+import { RobotPlayer } from "../features/game/player";
+import { poseLabel } from "../features/game/labels";
+import { SampleControls } from "../features/game/SampleControls";
+import { SampleHistory, SampleTerminal } from "../features/game/RunLog";
+import type { Command, Level } from "../types/game";
+import "../styles/lab.css";
 import { Link } from "react-router-dom";
 import {
   Settings,
@@ -52,27 +59,66 @@ export function Play(options: Options) {
   const [overlay, setOverlay] = useState<Overlay>(null);
   const [code, setCode] = useState(crystal.code);
   const [history, setHistory] = useState<string[]>([]);
+  const [player] = useState(() => new RobotPlayer(crystal));
+  useLayoutEffect(() => player.dispose, [player]);
+  const motion = useSyncExternalStore(player.subscribe, player.getSnapshot);
+  const { level, robot, frame } = motion;
+  const [output, setOutput] = useState<"scene" | "log" | "preview">("scene");
+  const [hasMotion, setHasMotion] = useState(false);
+  const latest = motion.history[0];
+  const logVisible = output === "log" && !!latest;
+  const previewVisible = output === "preview";
+  const run = (commands: Command[]) => {
+    if (player.play(commands, options.reduced)) {
+      setScene("idle");
+      setHasMotion(true);
+      setOutput("log");
+    }
+  };
+  const reset = (nextLevel: Level = level) => {
+    player.reset(nextLevel);
+    setScene("reset");
+    setHasMotion(false);
+    setOutput("scene");
+  };
   const close = () => setOverlay(null);
   const preview = (source: string) => {
     setHistory((h) => [source, ...h]);
-    setScene("running");
+    setOutput("preview");
   };
   const highlight =
-    scene === "error"
-      ? { kind: "error" as const, line: samples.error.line }
-      : scene === "running" || scene === "paused"
-        ? { kind: "running" as const, line: samples.success.line }
-        : undefined;
+    frame || logVisible || previewVisible
+      ? undefined
+      : scene === "error"
+        ? { kind: "error" as const, line: samples.error.line }
+        : scene === "running" || scene === "paused"
+          ? { kind: "running" as const, line: samples.success.line }
+          : undefined;
   const waiting = scene === "idle" || scene === "reset";
   return (
-    <main className="play">
+    <main className={import.meta.env.DEV ? "play lab" : "play"}>
       <header>
         <Link className="brand" to="/" aria-label="LOST SIGNAL — Trang đầu">
           <img src="/signal.svg" alt="" />
           LOST SIGNAL
         </Link>
         <h1>
-          01 <span>/</span> {crystal.title}
+          {import.meta.env.DEV ? (
+            <select
+              aria-label="Bản đồ"
+              value={level === corner ? "corner" : "crystal"}
+              onChange={(e) =>
+                reset(e.target.value === "corner" ? corner : crystal)
+              }
+            >
+              <option value="crystal">01 / {crystal.title}</option>
+              <option value="corner">{corner.title} · Bản thử kỹ thuật</option>
+            </select>
+          ) : (
+            <>
+              01 <span>/</span> {crystal.title}
+            </>
+          )}
         </h1>
         <Button className="hint" onClick={() => setOverlay("hint")}>
           <Lightbulb /> Gợi ý
@@ -87,19 +133,34 @@ export function Play(options: Options) {
             <div className="eyebrow">
               <Target /> NHIỆM VỤ
             </div>
-            <h2>{crystal.mission}</h2>
+            <h2>{level.mission}</h2>
           </div>
-          <Board lit={scene === "done"} />
+          <Board
+            level={level}
+            robot={robot}
+            frame={frame}
+            lit={!hasMotion && !previewVisible && scene === "done"}
+          />
           <div className="robotStatus">
-            <span className={scene}>
+            <span className={motion.hasCollision ? "contact" : ""}>
               <Bot />
-              {waiting ? "Robot đang chờ lệnh" : states[scene]}
+              {frame
+                ? `Đang chạy · Dòng ${frame.input.line}`
+                : motion.hasCollision
+                  ? "Có va chạm"
+                  : hasMotion
+                    ? "Đã chạy xong"
+                    : waiting || previewVisible
+                      ? "Robot đang chờ lệnh"
+                      : states[scene]}
+              {import.meta.env.DEV && <small>{poseLabel(robot)}</small>}
             </span>
             <Button className="quiet" onClick={() => setOverlay("history")}>
               <History />
               Xem lại hành trình
             </Button>
           </div>
+          {import.meta.env.DEV && <SampleControls frame={frame} run={run} />}
         </section>
         <section className="coding panel">
           <div className="bar">
@@ -115,11 +176,14 @@ export function Play(options: Options) {
             />
           </div>
           <div className="actions">
-            <Button className="primary" onClick={() => preview(code)}>
+            <Button
+              className={import.meta.env.DEV ? "" : "primary"}
+              onClick={() => preview(code)}
+            >
               <Triangle fill="currentColor" />
-              Chạy <kbd>Ctrl + Enter</kbd>
+              Xem trước code <kbd>Ctrl + Enter</kbd>
             </Button>
-            <Button onClick={() => setScene("reset")}>
+            <Button onClick={() => reset()}>
               <RotateCcw />
               Đặt lại
             </Button>
@@ -127,50 +191,84 @@ export function Play(options: Options) {
           <div className="bar">
             <Terminal />
             TERMINAL
-            <label className="preview">
-              Mẫu
-              <select
-                aria-label="Trạng thái mô phỏng"
-                value={scene}
-                onChange={(e) => setScene(e.target.value as Scene)}
-              >
-                {Object.entries(states).map(([key, name]) => (
-                  <option value={key} key={key}>
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            {logVisible ? (
+              <span className="preview">Lệnh mẫu · Lượt #{latest.id}</span>
+            ) : (
+              <div className="preview">
+                {hasMotion && (
+                  <button
+                    type="button"
+                    className="log-switch"
+                    onClick={() => setOutput("log")}
+                  >
+                    Nhật ký mẫu
+                  </button>
+                )}
+                {!hasMotion && (
+                  <>
+                    Mẫu
+                    <select
+                      aria-label="Trạng thái mô phỏng"
+                      disabled={!!frame}
+                      value={previewVisible ? "preview" : scene}
+                      onChange={(e) => {
+                        setOutput("scene");
+                        setScene(e.target.value as Scene);
+                      }}
+                    >
+                      {previewVisible && (
+                        <option value="preview" disabled>
+                          Code vừa gửi
+                        </option>
+                      )}
+                      {Object.entries(states).map(([key, name]) => (
+                        <option value={key} key={key}>
+                          {name}
+                        </option>
+                      ))}
+                    </select>
+                  </>
+                )}
+              </div>
+            )}
           </div>
-          <div
-            className={"output " + scene}
-            role="status"
-            key={scene + history.length}
-          >
-            <div>
-              {scene === "error" ? (
-                <CircleAlert />
-              ) : scene === "done" ? (
-                <CheckCircle2 />
-              ) : scene === "paused" ? (
-                <Pause />
-              ) : scene === "running" ? (
-                <LoaderCircle className="animate-spin" />
-              ) : (
-                <ChevronRight />
+          {logVisible ? (
+            <SampleTerminal key={latest.id} run={latest} />
+          ) : (
+            <div
+              className={"output " + (previewVisible ? "idle" : scene)}
+              role="status"
+              key={scene + history.length}
+            >
+              <div>
+                {previewVisible ? (
+                  <ChevronRight />
+                ) : scene === "error" ? (
+                  <CircleAlert />
+                ) : scene === "done" ? (
+                  <CheckCircle2 />
+                ) : scene === "paused" ? (
+                  <Pause />
+                ) : scene === "running" ? (
+                  <LoaderCircle className="animate-spin" />
+                ) : (
+                  <ChevronRight />
+                )}
+                {previewVisible
+                  ? "Chỉ xem trước · Robot không nhận code này."
+                  : messages[scene]}
+              </div>
+              {previewVisible && (
+                <pre>
+                  Lượt xem trước #{history.length} · Chưa thực thi{"\n"}
+                  {history[0]}
+                </pre>
               )}
-              {messages[scene]}
+              {!previewVisible && scene === "running" && (
+                <progress aria-label="Đang xử lý bản mẫu" />
+              )}
             </div>
-            {scene === "running" && history.length > 0 && (
-              <pre>
-                Lượt xem trước #{history.length} · Chưa thực thi{"\n"}
-                {history[0]}
-              </pre>
-            )}
-            {scene === "running" && (
-              <progress aria-label="Đang xử lý bản mẫu" />
-            )}
-          </div>
+          )}
         </section>
       </div>
       <Footer />
@@ -206,7 +304,10 @@ export function Play(options: Options) {
               className="primary"
               onClick={() => {
                 setCode(crystal.code);
-                setScene("reset");
+                if (!hasMotion) {
+                  setOutput("scene");
+                  setScene("idle");
+                }
                 close();
               }}
             >
@@ -217,10 +318,20 @@ export function Play(options: Options) {
       )}
       {overlay === "history" && (
         <Modal title="Xem lại hành trình" close={close}>
+          {motion.history.length > 0 && (
+            <>
+              <p>Lệnh mẫu · Mới nhất trước</p>
+              {motion.history.map((run) => (
+                <SampleHistory key={run.id} run={run} />
+              ))}
+            </>
+          )}
           <p>
             {history.length
-              ? "Các lượt xem trước trong phòng này, mới nhất trước. Chưa có chuyển động thật."
-              : "Chưa có lượt xem trước. Hãy bấm Chạy để lưu bản code hiện tại."}
+              ? "Code xem trước · Chưa thực thi"
+              : !motion.history.length
+                ? "Chưa có lượt nào. Hãy thử Xem trước code."
+                : null}
           </p>
           {history.map((source, i) => (
             <pre key={history.length - i}>
