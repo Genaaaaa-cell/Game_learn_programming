@@ -18,7 +18,7 @@ export type Command = { name: "move"; steps: number } | { name: "turn_right" };
 export type CommandEvent = {
   runId: number;
   line: number;
-  source: "code" | "repeat";
+  source: "code" | "repeat" | "sample";
   command: Command;
 };
 
