@@ -1,8 +1,8 @@
 # Game_learn_programming
 
-## Chạy thử LOST SIGNAL · Sprint 0
+## Chạy thử LOST SIGNAL · Sprint 1
 
-Đây là **bản mô phỏng giao diện**. Bạn có thể sửa Python thật trong CodeMirror nhưng **chưa có bộ chạy Python, di chuyển robot, chấm bài hay mở cửa**. Hai phòng và tiêu chí 4/5 bên dưới là mục tiêu sản phẩm, không phải kết quả Sprint 0.
+**Robot di chuyển bằng lệnh mẫu TypeScript, không phải bằng Python trong editor.** Pha lê là bản đồ mặc định. Góc rẽ là bản đồ kỹ thuật dùng để thử va chạm, chưa phải màn chơi được mở khóa. Chưa có Python runtime, chấm qua màn, tự phát lại, gợi ý thích ứng hoặc tài khoản. Mục tiêu hai phòng và tiêu chí 4/5 thuộc giai đoạn sau.
 
 ### Khởi động trên máy tính
 
@@ -13,12 +13,22 @@ npm ci
 npm run dev
 ```
 
-Mở địa chỉ **Local** do Vite in ra (thường là `http://localhost:5173/`). Dừng bằng `Ctrl+C`. Bản gốc `c479b42` chưa có frontend; cần dùng bản bàn giao kèm thay đổi Sprint 0.
+Mở địa chỉ **Local** do Vite in ra (thường là `http://localhost:5173/`). Dừng bằng `Ctrl+C`. **Dùng `npm run dev`**: bản build sản xuất không hiện bộ thử và bản đồ kỹ thuật. Bản gốc `57becb9` chưa bao gồm các thay đổi Sprint 1.
 
-1. Ở `/`, bấm **Bắt đầu chơi** hoặc dùng Tab và Enter. Chọn một trong hai mức hỗ trợ → **Tiếp tục** → **Vào phòng**. Có thể mở thẳng `/play` để xem phòng mẫu.
-2. Sửa `move(1)` thành `move(3)`. Bấm **Chạy** hoặc `Ctrl+Enter` để xem nội dung vừa gửi trong Terminal. Thử `Ctrl+Z` và `Ctrl+Y`. Code không rời trình duyệt.
-3. Dùng danh sách **Mẫu** cạnh Terminal để xem chờ, đang chạy, tạm dừng, lỗi, hoàn thành hoặc đặt lại. Đây là các trạng thái chọn thủ công, không suy ra từ code. **Gợi ý** mở trên trạng thái hiện tại. Trong **Cài đặt**, thử đổi hỗ trợ, giảm chuyển động hoặc khôi phục code mẫu.
-4. **Đặt lại** giữ code, mức hỗ trợ và lịch sử, đưa giao diện về chờ. **Xem lại hành trình** bên cạnh robot liệt kê các lần bấm chạy, chưa phát lại hoạt ảnh. Quay về trang đầu qua logo hoặc tải lại trang để xóa lịch sử của phòng. Xem bảng mẫu ở `/ui` trong chế độ dev.
+1. Trang đầu → **Bắt đầu chơi** → chọn mức hỗ trợ → **Tiếp tục** → **Vào phòng**, hoặc mở thẳng `/play`.
+2. **Bên trái:** chọn bản đồ ở đầu trang. Nhập **Số bước** có dấu, bấm **Đi** hoặc **Rẽ phải**. Số âm là lùi, không đổi hướng. Với **Chạy chuỗi mẫu**, danh sách bên cạnh quyết định các lệnh, không dùng số vừa nhập. Dòng đang chạy được tô trên dải **Lệnh mẫu**; Terminal ghi kết quả từng lệnh. Mỗi lần chạy tiếp tục từ vị trí hiện tại.
+3. **Bên phải:** sửa `move(1)` thành `move(7)`, bấm **Xem trước code** hoặc `Ctrl+Enter` để gửi nội dung đúng một lần, không điều khiển robot. `Ctrl+Z`/`Ctrl+Y` hoàn tác/làm lại. Dùng **Nhật ký mẫu** để quay về kết quả engine. Bộ chọn trạng thái minh họa Sprint 0 chỉ hiện trước khi chạy mẫu hoặc sau khi đặt lại.
+4. **Đặt lại** hủy ngay lượt đang phát, đưa robot về vị trí và hướng ban đầu, giữ code, hỗ trợ và lịch sử. Đổi bản đồ cũng hủy lượt. **Xem lại hành trình** tách riêng lệnh mẫu và code xem trước. Trong **Cài đặt** có giảm chuyển động và khôi phục code mẫu riêng. Rời phòng hoặc tải lại sẽ xóa lịch sử. `/ui` là bảng mẫu ở chế độ dev.
+
+### Ba demo nhanh
+
+| Tình huống | Thao tác từ điểm xuất phát | Kết quả |
+| --- | --- | --- |
+| [Đến pha lê](docs/screenshots/s1-crystal.png) | Pha lê → Đi 3 ô → Chạy chuỗi mẫu | `(5,2)` nhìn phải, 3/3; editor vẫn là `move(7)` nếu đã sửa. |
+| [Va tường rồi rẽ](docs/screenshots/s1-corner.png) | Góc rẽ → Va tường rồi rẽ → Chạy chuỗi mẫu | 3/99 gặp tường, rẽ tại chỗ, đi 2/2 tới `(5,4)` nhìn xuống. Chọn **Đi – rẽ – đi** sau khi đặt lại để so sánh tuyến không va chạm. |
+| [Hủy và chạy lại](docs/screenshots/s1-cancel.png) | Tắt giảm chuyển động, đặt lại, chạy chuỗi Góc rẽ; khi tới `(3,2)` bấm Đặt lại rồi Rẽ phải | `(2,2)` nhìn xuống. Lịch sử ghi **Đã hủy** cho lượt cũ, **Đã chạy xong** cho lượt mới. |
+
+![Robot gặp tường rồi tiếp tục chạy hai lệnh còn lại](docs/screenshots/s1-corner.png)
 
 ### Kiểm tra và tài liệu
 
@@ -30,14 +40,15 @@ npm run test
 npm run build
 ```
 
-`npm run format` ghi lại định dạng. `npm run test` chạy Vitest một lần. Bản build nằm trong `dist/`; khi tự lưu trữ cần chuyển các tuyến SPA như `/play` về `index.html`.
+`npm run test:browser` chạy thêm các kiểm thử thành phần React trong **Google Chrome và Microsoft Edge đã cài trên máy** (headless, không cần khởi động Vite riêng). Không có một trong hai trình duyệt thì chưa đủ điều kiện xác minh ma trận. `npm run format` ghi lại định dạng. `npm run test` chạy Vitest một lần. Bản build nằm trong `dist/`; khi tự lưu trữ cần chuyển các tuyến SPA như `/play` về `index.html`.
 
 - [Yêu cầu, phạm vi và luật chơi](docs/requirements/product.md) · [14 ca kiểm thử bản hai phòng](docs/requirements/acceptance.md)
 - [Luồng, tám phác thảo và quyết định thử nghiệm](docs/design/flow.md) · [Bảng mẫu và nguồn hình ảnh](docs/design/visuals.md)
 - [Cấu trúc hiện tại và dữ liệu runtime](docs/architecture/runtime.md) · [Quy ước Git](docs/git.md)
-- [15 phiếu Sprint 0](docs/sprints/backlog.md) · [Kiểm thử và Sprint Review](docs/sprints/review.md)
+- [Sprint 1: kết quả M01–M16, minh chứng và bàn giao](docs/sprints/sprint-1.md) · [Kết quả chạy sạch](docs/sprints/s1-tests.txt)
+- [15 phiếu Sprint 0](docs/sprints/backlog.md) · [Biên bản Sprint 0](docs/sprints/review.md)
 
-### Ảnh từ bản mô phỏng
+### Ảnh lưu từ Sprint 0
 
 | [Trang đầu](docs/screenshots/home.png) | [Phòng Pha lê](docs/screenshots/play.png) | [Lỗi mẫu](docs/screenshots/error.png) |
 | --- | --- | --- |
@@ -55,7 +66,7 @@ Bản thử hướng đến người mới, chạy trên trình duyệt máy tí
 - **Góc rẽ:** kết hợp di chuyển và xoay phải theo đúng thứ tự. Không bắt buộc tìm đường ngắn nhất.
 - **Cảnh kết:** dự đoán bằng lời cách điều khiển hai robot dùng chung chương trình. Có thể bỏ qua, không chấm điểm. Chưa triển khai màn chơi hai robot.
 
-**Thiết kế 1.0 ngày 30/12/2026:** Đã có giao diện mô phỏng; chưa có bản thực thi Python. Bản thử không yêu cầu tài khoản, máy chủ lưu bài hay bảng xếp hạng.
+**Thiết kế 1.0 ngày 30/12/2026:** Đã có giao diện và engine lệnh mẫu; chưa có bản thực thi Python. Bản thử không yêu cầu tài khoản, máy chủ lưu bài hay bảng xếp hạng.
 
 ### Bố cục màn hình chơi — LOST SIGNAL
 

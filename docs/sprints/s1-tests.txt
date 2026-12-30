@@ -1,0 +1,75 @@
+LOST SIGNAL · Sprint 1 · 31/12/2026
+Windows · Node 26.13.1 · npm 11.20.0 · HEAD a82a99c + working tree
+Selected clean-run output (absolute local paths omitted).
+
+npm ci  [exit 0]
+added 283 packages, and audited 290 packages in 30s
+found 0 vulnerabilities
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+
+npm run typecheck  [exit 0]
+> lost-signal@0.1.0 typecheck
+> tsc --noEmit
+
+npm run lint  [exit 0]
+> lost-signal@0.1.0 lint
+> eslint src tests
+
+npm run format:check  [exit 0]
+> lost-signal@0.1.0 format:check
+> prettier --check src tests index.html *.ts *.js package.json tsconfig.json
+Checking formatting...
+All matched files use Prettier code style!
+
+npm run test  [exit 0]
+> lost-signal@0.1.0 test
+> vitest run
+✓ tests/movement.test.ts (14 tests) 21ms
+✓ tests/sequence.test.ts (8 tests) 23ms
+✓ tests/player.test.ts (5 tests) 37ms
+✓ tests/board.test.tsx (2 tests) 411ms
+✓ tests/editor.test.tsx (5 tests) 867ms
+✓ runs the current buffer once without inserting a newline, even on key repeat  568ms
+✓ tests/lab.test.tsx (3 tests) 851ms
+✓ M09 · chuỗi góc rẽ, nhật ký theo dòng và nguồn, không báo qua màn  573ms
+✓ tests/app.test.tsx (9 tests) 2517ms
+✓ nút Đóng có nhãn trực tiếp, không phủ lời hướng dẫn khi nhận focus  346ms
+✓ LOST SIGNAL → Gợi ý chủ động → phòng  466ms
+✓ LOST SIGNAL → Để tôi tự khám phá → phòng  304ms
+✓ move(3) submitted once per click and shortcut, retained across overlays and reset  617ms
+✓ M16 · move(7) chỉ xem trước, lệnh mẫu đi 3 ô và không đổi editor  627ms
+Test Files  7 passed (7)
+Tests  46 passed (46)
+Start at  01:56:03
+Duration  7.97s (transform 1.06s, setup 0ms, import 6.35s, tests 4.73s, environment 12.33s)
+
+npm run build  [exit 0]
+> lost-signal@0.1.0 build
+> tsc --noEmit && vite build
+vite v7.3.8 building client environment for production...
+✓ 2310 modules transformed.
+✓ built in 6.16s
+
+npm run test:browser  [exit 0]
+> lost-signal@0.1.0 test:browser
+> vitest run --config vitest.browser.config.ts --reporter=verbose
+S1 runtime 1280 720 Google Chrome 159, Not/A)Brand 8, Chromium 159
+S1 runtime 1280 720 Microsoft Edge 159, Not/A)Brand 8, Chromium 159
+S1 runtime 1366 768 Google Chrome 159, Not/A)Brand 8, Chromium 159
+✓  chrome  tests/movement.browser.tsx > S1 · 1280 × 720 · hai bản đồ, 30 dòng, va chạm và hủy 17128ms
+S1 runtime 1366 768 Microsoft Edge 159, Not/A)Brand 8, Chromium 159
+✓  msedge  tests/movement.browser.tsx > S1 · 1280 × 720 · hai bản đồ, 30 dòng, va chạm và hủy 19330ms
+S1 runtime 1440 900 Google Chrome 159, Not/A)Brand 8, Chromium 159
+✓  chrome  tests/movement.browser.tsx > S1 · 1366 × 768 · hai bản đồ, 30 dòng, va chạm và hủy 9581ms
+S1 runtime 1440 900 Microsoft Edge 159, Not/A)Brand 8, Chromium 159
+✓  msedge  tests/movement.browser.tsx > S1 · 1366 × 768 · hai bản đồ, 30 dòng, va chạm và hủy 10130ms
+S1 runtime 1920 1080 Google Chrome 159, Not/A)Brand 8, Chromium 159
+✓  chrome  tests/movement.browser.tsx > S1 · 1440 × 900 · hai bản đồ, 30 dòng, va chạm và hủy 9297ms
+S1 runtime 1920 1080 Microsoft Edge 159, Not/A)Brand 8, Chromium 159
+✓  msedge  tests/movement.browser.tsx > S1 · 1440 × 900 · hai bản đồ, 30 dòng, va chạm và hủy 8699ms
+✓  chrome  tests/movement.browser.tsx > S1 · 1920 × 1080 · hai bản đồ, 30 dòng, va chạm và hủy 8815ms
+✓  msedge  tests/movement.browser.tsx > S1 · 1920 × 1080 · hai bản đồ, 30 dòng, va chạm và hủy 8369ms
+Test Files  2 passed (2)
+Tests  8 passed (8)
+Start at  01:56:23
+Duration  67.52s (transform 0ms, setup 0ms, import 3.63s, tests 91.36s, environment 0ms)

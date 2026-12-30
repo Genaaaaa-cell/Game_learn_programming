@@ -18,6 +18,7 @@ export type RunLog = {
   interrupted?: { input: CommandEvent; before: Robot; at: Robot };
 };
 export type Frame = {
+  program: readonly Command[];
   input: CommandEvent;
   before: Robot;
   next?: Cell;
@@ -95,6 +96,7 @@ export class RobotPlayer {
       line: index + 1,
       source: "sample",
     }));
+    const program = inputs.map(({ command }) => command);
     const { results } = simulateSequence(level, robot, inputs);
     this.activeId = id;
     let run: RunLog = { id, room: level.title, status: "running", events: [] };
@@ -129,7 +131,14 @@ export class RobotPlayer {
       }, duration);
       this.publish({
         robot: current,
-        frame: { input, before: event.before, next, duration, reduced },
+        frame: {
+          program,
+          input,
+          before: event.before,
+          next,
+          duration,
+          reduced,
+        },
         history: [run, ...history],
         hasCollision: collision,
       });

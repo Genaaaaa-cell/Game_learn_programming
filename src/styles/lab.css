@@ -1,0 +1,270 @@
+.lab h1 select {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 9px 14px;
+  background: var(--raised);
+  border-color: #344d63;
+}
+.lab .room {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.lab .mission {
+  padding: 18px 24px 0;
+}
+.lab .mission h2 {
+  font-size: clamp(19px, 1.45vw, 26px);
+  margin-top: 5px;
+}
+.lab .robotStatus {
+  padding: 4px 16px;
+  font-size: 13px;
+}
+.robotStatus small {
+  font:
+    14px Consolas,
+    monospace;
+  color: #c4d8ec;
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.lab .actions button:first-child {
+  flex: 1;
+}
+.sample-controls {
+  background: #101d2d;
+  border-top: 1px solid var(--line);
+  padding: 14px 18px 18px;
+  display: grid;
+  gap: 12px;
+}
+.sample-controls .program,
+.program ol,
+.program strong,
+.sample-inputs,
+.sample-inputs form,
+.sample-sequence,
+.step-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.program strong {
+  text-transform: uppercase;
+  letter-spacing: 1.3px;
+  color: var(--main);
+  font-size: 12px;
+  margin-right: 6px;
+}
+.program ol {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.program li {
+  background: #0b1420;
+  border: 1px solid #31455b;
+  border-radius: 5px;
+  padding: 5px 8px;
+  color: #e0ecf7;
+  font:
+    14px Consolas,
+    monospace;
+  white-space: nowrap;
+}
+.program li span {
+  color: #98aec7;
+  font-size: 12px;
+}
+.program li[aria-current] {
+  background: #123d40;
+  color: var(--main);
+  border-color: currentColor;
+  box-shadow: inset 3px 0 currentColor;
+}
+.sample-inputs {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sample-controls .btn {
+  padding: 8px 12px;
+  gap: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.sample-controls select {
+  margin: 0;
+  min-height: 44px;
+  font-size: 13px;
+  max-width: 170px;
+  padding: 6px 8px;
+}
+.sample-inputs form {
+  flex: 1;
+}
+.step-field {
+  font-size: 12px;
+  color: var(--dim);
+  gap: 7px;
+  white-space: nowrap;
+}
+.step-field input {
+  min-width: 0;
+  width: 56px;
+  height: 44px;
+  background: #0b1420;
+  border-radius: 7px;
+  border: 1px solid #425970;
+  text-align: center;
+  color: var(--text);
+  font:
+    17px Consolas,
+    monospace;
+}
+.step-field input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.step-error {
+  font-size: 13px;
+}
+.sample-log {
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 14px;
+}
+.contact {
+  color: #ffcb80;
+}
+.history-run {
+  border: 1px solid var(--line);
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin: 10px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.history-run h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.history-run small {
+  display: block;
+  color: var(--dim);
+  font-size: 13px;
+}
+.history-run > div {
+  margin-top: 6px;
+}
+.log-switch {
+  color: var(--main);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1410px) {
+  .sample-controls {
+    padding: 12px 14px 15px;
+  }
+  .sample-inputs,
+  .sample-inputs form,
+  .sample-sequence {
+    gap: 6px;
+  }
+  .sample-controls .btn {
+    padding-inline: 10px;
+  }
+  .step-field span {
+    font-size: 11px;
+  }
+  .sample-controls select {
+    max-width: 140px;
+  }
+}
+@media (max-width: 1240px) {
+  .step-field span {
+    display: none;
+  }
+  .sample-controls .btn svg {
+    display: none;
+  }
+  .sample-controls .btn {
+    padding-inline: 8px;
+  }
+  .robotStatus span {
+    flex-wrap: wrap;
+  }
+  .program {
+    flex-wrap: wrap;
+  }
+  .lab .actions kbd {
+    display: none;
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  .sample-inputs {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .lab .mission h2 {
+    font-size: 16px;
+  }
+  .sample-controls {
+    padding: 9px 12px;
+    gap: 6px;
+  }
+  .sample-controls .btn,
+  .sample-controls select,
+  .step-field input {
+    min-height: 36px;
+    height: 36px;
+  }
+  .program li {
+    font-size: 12px;
+  }
+  .lab .robotStatus {
+    gap: 2px;
+  }
+  .robotStatus small {
+    font-size: 12px;
+    padding: 0;
+    border: 0;
+  }
+  .sample-sequence > * {
+    flex: 1;
+  }
+  .sample-inputs form > * {
+    flex: 1;
+  }
+  .step-field input {
+    width: 100%;
+  }
+}
+@media (max-width: 800px) {
+  .lab .room {
+    height: 610px;
+  }
+  .lab .robotStatus span {
+    gap: 4px;
+  }
+  .lab .robotStatus small {
+    font-size: 12px;
+    border: 0;
+    padding: 0;
+  }
+  .lab .workspace {
+    padding: 8px;
+  }
+  .lab .sample-controls {
+    padding: 10px;
+  }
+  .lab .robotStatus {
+    padding: 4px 8px;
+  }
+  .program li {
+    font-size: 12px;
+  }
+  .sample-sequence {
+    flex-wrap: wrap;
+  }
+}

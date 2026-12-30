@@ -2,7 +2,7 @@
 import { CircleAlert, Lightbulb } from "lucide-react";
 import { Button, IconButton, Modal } from "../components/ui/Controls";
 import { Board } from "../components/game/Board";
-import { samples } from "../levels/crystal";
+import { crystal, samples } from "../levels/crystal";
 export function Showcase() {
   const [show, setShow] = useState(false);
   return (
@@ -30,7 +30,7 @@ export function Showcase() {
             className="panel h-80 grid-rows-[auto_1fr]"
           >
             <h2 className="p-4">{lit ? "Đã cấp điện" : "Mất điện"}</h2>
-            <Board lit={lit} />
+            <Board level={crystal} robot={crystal.robot} lit={lit} />
           </section>
         ))}
       </div>

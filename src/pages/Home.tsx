@@ -70,8 +70,9 @@ export function Home(options: Options) {
             phát sáng. Robot đang đợi lệnh của bạn.
           </p>
           <p>
-            Hãy thử chỉnh dòng Python bên phải. Đây là bản mô phỏng giao diện,
-            robot chưa di chuyển.
+            {import.meta.env.DEV
+              ? "Dùng bảng Lệnh mẫu để điều khiển robot. Ô Python bên phải chỉ để soạn và xem trước code."
+              : "Hãy thử chỉnh dòng Python bên phải. Đây là bản mô phỏng giao diện, robot chưa di chuyển."}
           </p>
           <div className="flex gap-3">
             <Button onClick={() => setStep("support")}>
