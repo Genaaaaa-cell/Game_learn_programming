@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { expect, test } from "vitest";
 import { crystal } from "../src/levels/crystal";
 import { simulateCommand } from "../src/engine/simulation/movement";
