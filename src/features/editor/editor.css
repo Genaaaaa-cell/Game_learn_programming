@@ -1,0 +1,79 @@
+.python-editor,
+.python-editor .cm-editor {
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  background: #101824;
+  color: #dce7f4;
+}
+
+.python-editor .cm-editor.cm-focused {
+  outline: 2px solid #56dbfa;
+  outline-offset: -2px;
+}
+
+.python-editor .cm-editor .cm-scroller {
+  overflow: auto;
+  font:
+    17px/1.8 "Cascadia Code",
+    "SFMono-Regular",
+    Consolas,
+    monospace;
+  scrollbar-color: #354960 transparent;
+}
+
+.python-editor .cm-content {
+  padding: 18px 0;
+  caret-color: #66e2ff;
+}
+
+.python-editor .cm-line {
+  padding: 0 18px;
+}
+
+.python-editor .cm-editor .cm-gutters {
+  background: #101824;
+  color: #71859f;
+  border-right: 1px solid #233145;
+}
+
+.python-editor .cm-lineNumbers .cm-gutterElement {
+  min-width: 2.5em;
+  padding: 0 6px 0 12px;
+}
+
+.python-editor .cm-editor .cm-activeLine,
+.python-editor .cm-editor .cm-activeLineGutter {
+  background: #172437;
+}
+
+.python-editor .cm-editor .cm-activeLineGutter {
+  color: #b5cbe2;
+}
+
+.python-editor .cm-editor .cm-cursor {
+  border-left-color: #66e2ff;
+}
+
+.python-editor .python-function {
+  color: #5de2fa;
+}
+.python-editor .python-number {
+  color: #ffad69;
+}
+.python-editor .python-comment {
+  color: #899eb6;
+  font-style: italic;
+}
+
+.python-editor .cm-editor .python-line-running {
+  background: #13333f;
+  box-shadow: inset 3px 0 #55e3fc;
+}
+
+.python-editor .cm-editor .python-line-error {
+  background: #37202e;
+  box-shadow: inset 3px 0 #ff7588;
+  text-decoration: underline wavy #ff7588 1px;
+  text-underline-offset: 4px;
+}

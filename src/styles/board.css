@@ -1,0 +1,102 @@
+﻿.bay {
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background:
+    radial-gradient(ellipse, #25406380, transparent 68%),
+    radial-gradient(#26344b 1px, transparent 1.1px) center/20px 20px;
+  mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+}
+.board {
+  width: min(86cqw, 155cqh);
+  display: grid;
+  position: relative;
+  gap: 3px;
+  background: #091423;
+  border: 4px solid #0a1524;
+  box-shadow:
+    0 0 0 6px #344961,
+    0 0 0 9px #1e3042,
+    0 12px 0 5px #070e1a,
+    0 20px 38px #010913bd;
+  border-radius: 6px;
+}
+.board::before,
+.board::after {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 4px;
+  top: -9px;
+  background: linear-gradient(
+    90deg,
+    #feae68 6%,
+    transparent 6% 36%,
+    #81a7c2 36% 64%,
+    transparent 64% 94%,
+    #feae68 94%
+  );
+}
+.board::after {
+  top: auto;
+  bottom: -9px;
+}
+.tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #34485e, #23354a);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 2px #56708a,
+    inset 0 -4px #1c2a40,
+    inset 0 0 0 1px #425770;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 1px solid #53677c59;
+  background:
+    radial-gradient(circle at 7% 7%, #17263d 1.5px, transparent 2px),
+    radial-gradient(circle at 93% 93%, #17263d 1.5px, transparent 2px);
+}
+.wall {
+  background: repeating-linear-gradient(
+    -45deg,
+    #162031 0 6px,
+    #c48b53 6px 12px
+  );
+  border: 4px solid #152132;
+}
+.wall span {
+  position: absolute;
+  inset: 3% 0 11%;
+  border: 3px solid #64798c;
+  border-bottom: 7px solid #111e30;
+  box-shadow: inset 0 0 0 3px #2d4157;
+  background: repeating-linear-gradient(#354963 0 5px, #17293d 5px 8px);
+}
+.rover,
+.gem {
+  position: absolute;
+  width: 91%;
+  z-index: 1;
+  filter: drop-shadow(0 5px 5px #02102288);
+}
+.gem {
+  width: 61%;
+  filter: drop-shadow(0 0 12px #c798ff);
+}
+.target {
+  background: radial-gradient(#b180ff85, #243247);
+}
+.lit .tile:not(.wall) {
+  background: linear-gradient(145deg, #496f84, #305c64);
+  box-shadow: inset 0 2px var(--main);
+}
+.lit .board {
+  outline: 4px solid var(--main);
+  box-shadow: 0 0 45px #47ffe466;
+}
