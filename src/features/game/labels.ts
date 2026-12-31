@@ -6,7 +6,9 @@ export const directions: Record<Direction, string> = {
   down: "xuống",
 };
 export function commandLabel(command: Command) {
-  return command.name === "move" ? `move(${command.steps})` : "turn_right()";
+  return command.name === "move"
+    ? `move(${command.steps})`
+    : `${command.name}()`;
 }
 export function poseLabel(robot: Robot) {
   return `(${robot.col},${robot.row}) · ${directions[robot.direction]}`;
