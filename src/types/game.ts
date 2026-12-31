@@ -14,7 +14,11 @@ export type Level = GameMap & {
 
 export type ExecutionState =
   "idle" | "running" | "success" | "blocked" | "error" | "cancelled";
-export type Command = { name: "move"; steps: number } | { name: "turn_right" };
+export type Command =
+  | { name: "move"; steps: number }
+  | { name: "step" }
+  | { name: "turn_right" }
+  | { name: "turn_left" };
 export type CommandEvent = {
   runId: number;
   line: number;

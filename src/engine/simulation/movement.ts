@@ -6,6 +6,7 @@ import type {
   Robot,
   StepEvent,
 } from "../../types/game";
+import { normalizeCommand } from "./commands";
 
 export type CommandResult = { event: StepEvent; path: Cell[] };
 const delta: Record<Direction, Cell> = {
@@ -15,12 +16,7 @@ const delta: Record<Direction, Cell> = {
   up: { col: 0, row: -1 },
 };
 
-const clockwise: Record<Direction, Direction> = {
-  right: "down",
-  down: "left",
-  left: "up",
-  up: "right",
-};
+const clockwise: readonly Direction[] = ["right", "down", "left", "up"];
 
 function nextCell(robot: Robot, sign: number): Cell {
   const vector = delta[robot.direction];
@@ -30,29 +26,40 @@ function nextCell(robot: Robot, sign: number): Cell {
   };
 }
 
+function obstacleAt(map: GameMap, { col, row }: Cell) {
+  if (col < 1 || row < 1 || col > map.cols || row > map.rows) return "boundary";
+  if (map.walls.some((wall) => wall.col === col && wall.row === row))
+    return "wall";
+}
+
+export function frontIsClear(map: GameMap, robot: Robot): boolean {
+  return obstacleAt(map, nextCell(robot, 1)) === undefined;
+}
+
 export function simulateCommand(
   map: GameMap,
   start: Robot,
   input: CommandEvent,
 ): CommandResult {
   const before = { ...start };
-  const { command } = input;
-  if (command.name === "turn_right") {
+  const command = normalizeCommand(input.command);
+  if (command.name !== "move") {
+    const right = command.name === "turn_right";
+    const index = clockwise.indexOf(before.direction) + (right ? 1 : -1);
+    const direction = clockwise[(index + clockwise.length) % clockwise.length];
     return {
       event: {
         ...input,
         before,
-        after: { ...before, direction: clockwise[before.direction] },
+        after: { ...before, direction },
         actual: 0,
         requested: 0,
         status: "success",
-        message: "Robot đã rẽ phải 90° tại chỗ.",
+        message: `Robot đã rẽ ${right ? "phải" : "trái"} 90° tại chỗ.`,
       },
       path: [],
     };
   }
-  if (!Number.isSafeInteger(command.steps))
-    throw new RangeError("Số bước phải là số nguyên an toàn.");
   const requested = Math.abs(command.steps);
   const sign = Math.sign(command.steps);
   const path: Cell[] = [];
@@ -60,19 +67,8 @@ export function simulateCommand(
   let reason: "wall" | "boundary" | undefined;
   while (path.length < requested) {
     const cell = nextCell(after, sign);
-    if (
-      cell.col < 1 ||
-      cell.row < 1 ||
-      cell.col > map.cols ||
-      cell.row > map.rows
-    ) {
-      reason = "boundary";
-      break;
-    }
-    if (map.walls.some((w) => w.col === cell.col && w.row === cell.row)) {
-      reason = "wall";
-      break;
-    }
+    reason = obstacleAt(map, cell);
+    if (reason) break;
     path.push(cell);
     Object.assign(after, cell);
   }
